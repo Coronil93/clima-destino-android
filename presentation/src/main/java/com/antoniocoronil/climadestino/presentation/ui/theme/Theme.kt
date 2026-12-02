@@ -1,4 +1,4 @@
-package com.antoniocoronil.climadestino.ui.theme
+package com.antoniocoronil.climadestino.presentation.ui.theme
 
 import android.app.Activity
 import android.os.Build

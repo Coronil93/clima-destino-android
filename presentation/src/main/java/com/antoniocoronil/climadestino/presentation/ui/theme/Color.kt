@@ -1,4 +1,4 @@
-package com.antoniocoronil.climadestino.ui.theme
+package com.antoniocoronil.climadestino.presentation.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
