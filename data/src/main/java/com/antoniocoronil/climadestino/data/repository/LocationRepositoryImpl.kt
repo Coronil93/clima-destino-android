@@ -5,8 +5,9 @@ import com.antoniocoronil.climadestino.data.mapper.toDomain
 import com.antoniocoronil.climadestino.data.remote.api.GeocodingApi
 import com.antoniocoronil.climadestino.domain.model.Location
 import com.antoniocoronil.climadestino.domain.repository.LocationRepository
+import javax.inject.Inject
 
-internal class LocationRepositoryImpl(
+internal class LocationRepositoryImpl @Inject constructor(
     private val api: GeocodingApi,
     private val searchCache: MemoryCache<String, List<Location>>,
     private val locationCache: MemoryCache<Long, Location>,
