@@ -1,27 +1,34 @@
 package com.antoniocoronil.climadestino.data.cache
 
-import com.antoniocoronil.climadestino.domain.model.Location
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
-class SearchCache(
+/** In-memory cache with time-based expiration (TTL) and LRU eviction. Coroutine-safe via [Mutex]. */
+class MemoryCache<K, V>(
+    private val maxEntries: Int,
+    private val maxAge: Duration = 3.minutes,
     private val timeSource: TimeSource = TimeSource.Monotonic,
-    private val maxEntries: Int = DEFAULT_MAX_ENTRIES,
 ) {
 
-    private data class Entry(val data: List<Location>, val timestamp: TimeMark)
+    init {
+        require(maxEntries > 0)
+        require(maxAge.isPositive())
+    }
+
+    private data class Entry<V>(val data: V, val createdAt: TimeMark)
 
     private val entries =
-        LinkedHashMap<String, Entry>((maxEntries / LOAD_FACTOR).toInt() + 1, LOAD_FACTOR, true)
+        LinkedHashMap<K, Entry<V>>((maxEntries / LOAD_FACTOR).toInt() + 1, LOAD_FACTOR, true)
 
     private val mutex = Mutex()
 
-    suspend fun get(key: String): List<Location>? = mutex.withLock {
+    suspend fun get(key: K): V? = mutex.withLock {
         val entry = entries[key] ?: return null
-        if (entry.timestamp.elapsedNow() < maxAge) {
+        if (entry.createdAt.elapsedNow() < maxAge) {
             entry.data
         } else {
             entries.remove(key)
@@ -29,7 +36,7 @@ class SearchCache(
         }
     }
 
-    suspend fun put(key: String, data: List<Location>) = mutex.withLock {
+    suspend fun put(key: K, data: V): Unit = mutex.withLock {
         entries[key] = Entry(data, timeSource.markNow())
         if (entries.size > maxEntries) {
             entries.remove(entries.keys.first())
@@ -37,8 +44,6 @@ class SearchCache(
     }
 
     private companion object {
-        val maxAge = 3.minutes
-        const val DEFAULT_MAX_ENTRIES = 60
         const val LOAD_FACTOR = 0.75f
     }
 }

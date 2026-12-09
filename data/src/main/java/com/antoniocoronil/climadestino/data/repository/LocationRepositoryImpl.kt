@@ -1,0 +1,36 @@
+package com.antoniocoronil.climadestino.data.repository
+
+import com.antoniocoronil.climadestino.data.cache.MemoryCache
+import com.antoniocoronil.climadestino.data.mapper.toDomain
+import com.antoniocoronil.climadestino.data.remote.api.GeocodingApi
+import com.antoniocoronil.climadestino.domain.model.Location
+import com.antoniocoronil.climadestino.domain.repository.LocationRepository
+
+internal class LocationRepositoryImpl(
+    private val api: GeocodingApi,
+    private val searchCache: MemoryCache<String, List<Location>>,
+    private val locationCache: MemoryCache<Long, Location>,
+) : LocationRepository {
+
+    override suspend fun search(query: String): Result<List<Location>> {
+        val key = query.trim().lowercase()
+        searchCache.get(key)?.let { return Result.success(it) }
+
+        return resultOf {
+            val locations = api.search(key).results.orEmpty().map { it.toDomain() }
+            searchCache.put(key, locations)
+            locations.forEach { locationCache.put(it.id, it) }
+            locations
+        }
+    }
+
+    override suspend fun getById(id: Long): Result<Location> {
+        locationCache.get(id)?.let { return Result.success(it) }
+
+        return resultOf {
+            val location = api.getById(id).toDomain()
+            locationCache.put(id, location)
+            location
+        }
+    }
+}
