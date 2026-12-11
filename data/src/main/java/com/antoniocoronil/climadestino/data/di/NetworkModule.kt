@@ -1,6 +1,7 @@
 package com.antoniocoronil.climadestino.data.di
 
 import com.antoniocoronil.climadestino.data.BuildConfig
+import com.antoniocoronil.climadestino.data.remote.forecast.ForecastApi
 import com.antoniocoronil.climadestino.data.remote.geocoding.GeocodingApi
 import dagger.Module
 import dagger.Provides
@@ -20,6 +21,7 @@ import javax.inject.Singleton
 internal object NetworkModule {
 
     private const val GEOCODING_BASE_URL = "https://geocoding-api.open-meteo.com/"
+    private const val FORECAST_BASE_URL = "https://api.open-meteo.com/"
     private const val TIMEOUT_SECONDS = 15L
 
     @Provides
@@ -49,4 +51,14 @@ internal object NetworkModule {
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
             .create(GeocodingApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideForecastApi(client: OkHttpClient, json: Json): ForecastApi =
+        Retrofit.Builder()
+            .baseUrl(FORECAST_BASE_URL)
+            .client(client)
+            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+            .build()
+            .create(ForecastApi::class.java)
 }
