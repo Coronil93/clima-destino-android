@@ -1,0 +1,9 @@
+<resources>
+    <string name="search_title">Busca tu destino</string>
+    <string name="search_label">Ciudad o pueblo</string>
+    <string name="search_min_length">Escribe al menos %1$d letras para buscar</string>
+    <string name="search_no_results">No hay destinos con ese nombre</string>
+    <string name="search_error">No se pudo completar la búsqueda. Comprueba tu conexión.</string>
+    <string name="retry">Reintentar</string>
+    <string name="attribution">Datos: Open-Meteo.com</string>
+</resources>
