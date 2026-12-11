@@ -1,4 +1,4 @@
-package com.antoniocoronil.climadestino.data.remote.dto
+package com.antoniocoronil.climadestino.data.remote.geocoding.dto
 
 import kotlinx.serialization.Serializable
 

@@ -1,6 +1,6 @@
 package com.antoniocoronil.climadestino.data.di
 
-import com.antoniocoronil.climadestino.data.repository.LocationRepositoryImpl
+import com.antoniocoronil.climadestino.data.repository.location.LocationRepositoryImpl
 import com.antoniocoronil.climadestino.domain.repository.LocationRepository
 import dagger.Binds
 import dagger.Module

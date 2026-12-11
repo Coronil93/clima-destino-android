@@ -1,9 +1,9 @@
-package com.antoniocoronil.climadestino.data.repository
+package com.antoniocoronil.climadestino.data.repository.location
 
 import com.antoniocoronil.climadestino.data.cache.MemoryCache
-import com.antoniocoronil.climadestino.data.remote.api.GeocodingApi
-import com.antoniocoronil.climadestino.data.remote.dto.LocationDto
-import com.antoniocoronil.climadestino.data.remote.dto.SearchResponseDto
+import com.antoniocoronil.climadestino.data.remote.geocoding.GeocodingApi
+import com.antoniocoronil.climadestino.data.remote.geocoding.dto.LocationDto
+import com.antoniocoronil.climadestino.data.remote.geocoding.dto.SearchResponseDto
 import kotlinx.coroutines.test.runTest
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals

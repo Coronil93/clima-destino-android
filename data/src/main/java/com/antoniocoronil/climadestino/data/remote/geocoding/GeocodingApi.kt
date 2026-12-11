@@ -1,7 +1,7 @@
-package com.antoniocoronil.climadestino.data.remote.api
+package com.antoniocoronil.climadestino.data.remote.geocoding
 
-import com.antoniocoronil.climadestino.data.remote.dto.LocationDto
-import com.antoniocoronil.climadestino.data.remote.dto.SearchResponseDto
+import com.antoniocoronil.climadestino.data.remote.geocoding.dto.LocationDto
+import com.antoniocoronil.climadestino.data.remote.geocoding.dto.SearchResponseDto
 import retrofit2.http.GET
 import retrofit2.http.Query
 

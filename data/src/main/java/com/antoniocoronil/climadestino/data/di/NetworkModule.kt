@@ -1,7 +1,7 @@
 package com.antoniocoronil.climadestino.data.di
 
 import com.antoniocoronil.climadestino.data.BuildConfig
-import com.antoniocoronil.climadestino.data.remote.api.GeocodingApi
+import com.antoniocoronil.climadestino.data.remote.geocoding.GeocodingApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
