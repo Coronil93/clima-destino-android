@@ -71,7 +71,7 @@ class CurrentWeatherMapperTest {
     }
 
     @Test
-    fun `toWeatherCondition maps every WMO code group to its condition`() {
+    fun `toDomain maps every WMO code group to its condition`() {
         // Given
         val expected = mapOf(
             listOf(0, 1) to WeatherCondition.CLEAR,
@@ -87,17 +87,26 @@ class CurrentWeatherMapperTest {
         expected.forEach { (codes, condition) ->
             codes.forEach { code ->
                 // When / Then
-                assertEquals("WMO code $code", condition, code.toWeatherCondition())
+                assertEquals("WMO code $code", condition, conditionFor(code))
             }
         }
     }
 
     @Test
-    fun `toWeatherCondition returns UNKNOWN for codes outside the WMO table`() {
+    fun `toDomain maps codes outside the WMO table to UNKNOWN`() {
         listOf(-1, 4, 50, 100).forEach { code ->
-            assertEquals("WMO code $code", WeatherCondition.UNKNOWN, code.toWeatherCondition())
+            assertEquals("WMO code $code", WeatherCondition.UNKNOWN, conditionFor(code))
         }
     }
+
+    private fun conditionFor(code: Int): WeatherCondition =
+        CurrentWeatherDto(
+            temperature2m = 18.4,
+            apparentTemperature = 17.9,
+            relativeHumidity2m = 72,
+            weatherCode = code,
+            windSpeed10m = 14.0,
+        ).toDomain().condition
 
     // Same configuration as NetworkModule
     private val json = Json { ignoreUnknownKeys = true }

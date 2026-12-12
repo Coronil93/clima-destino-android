@@ -8,12 +8,12 @@ internal fun CurrentWeatherDto.toDomain(): CurrentWeather = CurrentWeather(
     temperature = temperature2m,
     apparentTemperature = apparentTemperature,
     humidity = relativeHumidity2m,
-    condition = weatherCode.toWeatherCondition(),
+    condition = weatherConditionFromCode(weatherCode),
     windSpeed = windSpeed10m,
 )
 
 // WMO weather interpretation codes, as documented by Open-Meteo
-internal fun Int.toWeatherCondition(): WeatherCondition = when (this) {
+private fun weatherConditionFromCode(code: Int): WeatherCondition = when (code) {
     0, 1 -> WeatherCondition.CLEAR
     2 -> WeatherCondition.PARTLY_CLOUDY
     3 -> WeatherCondition.CLOUDY
