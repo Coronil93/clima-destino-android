@@ -4,6 +4,6 @@ data class CurrentWeather(
     val temperature: Double,
     val apparentTemperature: Double,
     val humidity: Int,
-    val weatherCode: Int,
+    val condition: WeatherCondition,
     val windSpeed: Double,
 )

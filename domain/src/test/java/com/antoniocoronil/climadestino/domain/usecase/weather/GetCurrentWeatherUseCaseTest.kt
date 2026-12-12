@@ -2,6 +2,7 @@ package com.antoniocoronil.climadestino.domain.usecase.weather
 
 import com.antoniocoronil.climadestino.domain.model.location.Location
 import com.antoniocoronil.climadestino.domain.model.weather.CurrentWeather
+import com.antoniocoronil.climadestino.domain.model.weather.WeatherCondition
 import com.antoniocoronil.climadestino.domain.repository.weather.WeatherRepository
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -61,7 +62,7 @@ class GetCurrentWeatherUseCaseTest {
         temperature = 12.1,
         apparentTemperature = 10.4,
         humidity = 65,
-        weatherCode = 2,
+        condition = WeatherCondition.PARTLY_CLOUDY,
         windSpeed = 9.7,
     )
 }

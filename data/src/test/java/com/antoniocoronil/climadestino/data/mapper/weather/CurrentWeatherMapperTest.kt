@@ -3,6 +3,7 @@ package com.antoniocoronil.climadestino.data.mapper.weather
 import com.antoniocoronil.climadestino.data.remote.forecast.dto.CurrentWeatherDto
 import com.antoniocoronil.climadestino.data.remote.forecast.dto.ForecastResponseDto
 import com.antoniocoronil.climadestino.domain.model.weather.CurrentWeather
+import com.antoniocoronil.climadestino.domain.model.weather.WeatherCondition
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -28,7 +29,7 @@ class CurrentWeatherMapperTest {
             temperature = 18.4,
             apparentTemperature = 17.9,
             humidity = 72,
-            weatherCode = 2,
+            condition = WeatherCondition.PARTLY_CLOUDY,
             windSpeed = 14.0,
         )
         assertEquals(expected, weather)
@@ -63,10 +64,39 @@ class CurrentWeatherMapperTest {
             temperature = 18.4,
             apparentTemperature = 17.9,
             humidity = 72,
-            weatherCode = 2,
+            condition = WeatherCondition.PARTLY_CLOUDY,
             windSpeed = 14.0,
         )
         assertEquals(expected, weather)
+    }
+
+    @Test
+    fun `toWeatherCondition maps every WMO code group to its condition`() {
+        // Given
+        val expected = mapOf(
+            listOf(0, 1) to WeatherCondition.CLEAR,
+            listOf(2) to WeatherCondition.PARTLY_CLOUDY,
+            listOf(3) to WeatherCondition.CLOUDY,
+            listOf(45, 48) to WeatherCondition.FOG,
+            listOf(51, 53, 55, 56, 57) to WeatherCondition.DRIZZLE,
+            listOf(61, 63, 65, 66, 67, 80, 81, 82) to WeatherCondition.RAIN,
+            listOf(71, 73, 75, 77, 85, 86) to WeatherCondition.SNOW,
+            listOf(95, 96, 99) to WeatherCondition.THUNDERSTORM,
+        )
+
+        expected.forEach { (codes, condition) ->
+            codes.forEach { code ->
+                // When / Then
+                assertEquals("WMO code $code", condition, code.toWeatherCondition())
+            }
+        }
+    }
+
+    @Test
+    fun `toWeatherCondition returns UNKNOWN for codes outside the WMO table`() {
+        listOf(-1, 4, 50, 100).forEach { code ->
+            assertEquals("WMO code $code", WeatherCondition.UNKNOWN, code.toWeatherCondition())
+        }
     }
 
     // Same configuration as NetworkModule

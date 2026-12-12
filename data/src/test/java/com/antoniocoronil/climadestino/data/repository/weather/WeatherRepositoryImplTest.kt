@@ -6,6 +6,7 @@ import com.antoniocoronil.climadestino.data.remote.forecast.dto.CurrentWeatherDt
 import com.antoniocoronil.climadestino.data.remote.forecast.dto.ForecastResponseDto
 import com.antoniocoronil.climadestino.domain.model.location.Location
 import com.antoniocoronil.climadestino.domain.model.weather.CurrentWeather
+import com.antoniocoronil.climadestino.domain.model.weather.WeatherCondition
 import kotlinx.coroutines.test.runTest
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
@@ -70,7 +71,7 @@ class WeatherRepositoryImplTest {
             temperature = 12.1,
             apparentTemperature = 10.4,
             humidity = 65,
-            weatherCode = 2,
+            condition = WeatherCondition.PARTLY_CLOUDY,
             windSpeed = 9.7,
         )
         assertEquals(expected, result.getOrThrow())
