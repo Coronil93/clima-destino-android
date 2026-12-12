@@ -1,7 +1,7 @@
-package com.antoniocoronil.climadestino.domain.usecase
+package com.antoniocoronil.climadestino.domain.usecase.location
 
-import com.antoniocoronil.climadestino.domain.model.Location
-import com.antoniocoronil.climadestino.domain.repository.LocationRepository
+import com.antoniocoronil.climadestino.domain.model.location.Location
+import com.antoniocoronil.climadestino.domain.repository.location.LocationRepository
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

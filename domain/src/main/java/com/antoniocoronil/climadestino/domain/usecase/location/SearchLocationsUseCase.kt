@@ -1,7 +1,7 @@
-package com.antoniocoronil.climadestino.domain.usecase
+package com.antoniocoronil.climadestino.domain.usecase.location
 
-import com.antoniocoronil.climadestino.domain.model.Location
-import com.antoniocoronil.climadestino.domain.repository.LocationRepository
+import com.antoniocoronil.climadestino.domain.model.location.Location
+import com.antoniocoronil.climadestino.domain.repository.location.LocationRepository
 import javax.inject.Inject
 
 class SearchLocationsUseCase @Inject constructor(private val repository: LocationRepository) {

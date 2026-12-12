@@ -1,7 +1,7 @@
 package com.antoniocoronil.climadestino.data.mapper.location
 
 import com.antoniocoronil.climadestino.data.remote.geocoding.dto.LocationDto
-import com.antoniocoronil.climadestino.domain.model.Location
+import com.antoniocoronil.climadestino.domain.model.location.Location
 
 internal fun LocationDto.toDomain(): Location = Location(
     id = id,

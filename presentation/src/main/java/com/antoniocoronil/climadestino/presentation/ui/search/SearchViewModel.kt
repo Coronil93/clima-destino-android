@@ -3,9 +3,9 @@ package com.antoniocoronil.climadestino.presentation.ui.search
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.antoniocoronil.climadestino.domain.model.Location
-import com.antoniocoronil.climadestino.domain.usecase.SearchLocationsUseCase
-import com.antoniocoronil.climadestino.domain.usecase.SearchLocationsUseCase.Companion.MIN_QUERY_LENGTH
+import com.antoniocoronil.climadestino.domain.model.location.Location
+import com.antoniocoronil.climadestino.domain.usecase.location.SearchLocationsUseCase
+import com.antoniocoronil.climadestino.domain.usecase.location.SearchLocationsUseCase.Companion.MIN_QUERY_LENGTH
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay

@@ -1,6 +1,6 @@
 package com.antoniocoronil.climadestino.presentation.ui.search
 
-import com.antoniocoronil.climadestino.domain.model.Location
+import com.antoniocoronil.climadestino.domain.model.location.Location
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

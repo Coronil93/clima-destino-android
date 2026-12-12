@@ -1,6 +1,6 @@
 package com.antoniocoronil.climadestino.presentation.ui.search
 
-import com.antoniocoronil.climadestino.domain.model.Location
+import com.antoniocoronil.climadestino.domain.model.location.Location
 
 internal fun Location.toUi(): LocationUi = LocationUi(
     id = id,

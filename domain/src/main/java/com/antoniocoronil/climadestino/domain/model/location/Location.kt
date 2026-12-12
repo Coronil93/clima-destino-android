@@ -1,4 +1,4 @@
-package com.antoniocoronil.climadestino.domain.model
+package com.antoniocoronil.climadestino.domain.model.location
 
 data class Location(
     val id: Long,

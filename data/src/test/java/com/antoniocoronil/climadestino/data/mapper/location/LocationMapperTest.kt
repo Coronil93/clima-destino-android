@@ -1,7 +1,7 @@
 package com.antoniocoronil.climadestino.data.mapper.location
 
 import com.antoniocoronil.climadestino.data.remote.geocoding.dto.LocationDto
-import com.antoniocoronil.climadestino.domain.model.Location
+import com.antoniocoronil.climadestino.domain.model.location.Location
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

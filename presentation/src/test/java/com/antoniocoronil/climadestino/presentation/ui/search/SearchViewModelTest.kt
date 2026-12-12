@@ -2,8 +2,8 @@ package com.antoniocoronil.climadestino.presentation.ui.search
 
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
-import com.antoniocoronil.climadestino.domain.model.Location
-import com.antoniocoronil.climadestino.domain.usecase.SearchLocationsUseCase
+import com.antoniocoronil.climadestino.domain.model.location.Location
+import com.antoniocoronil.climadestino.domain.usecase.location.SearchLocationsUseCase
 import com.antoniocoronil.climadestino.presentation.MainDispatcherRule
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.advanceTimeBy

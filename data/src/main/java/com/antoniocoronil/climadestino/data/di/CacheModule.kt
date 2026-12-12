@@ -2,7 +2,7 @@ package com.antoniocoronil.climadestino.data.di
 
 import com.antoniocoronil.climadestino.data.cache.ElapsedRealtimeTimeSource
 import com.antoniocoronil.climadestino.data.cache.MemoryCache
-import com.antoniocoronil.climadestino.domain.model.Location
+import com.antoniocoronil.climadestino.domain.model.location.Location
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
