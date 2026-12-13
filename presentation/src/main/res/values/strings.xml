@@ -6,4 +6,14 @@
     <string name="search_error">No se pudo completar la búsqueda. Comprueba tu conexión.</string>
     <string name="retry">Reintentar</string>
     <string name="attribution">Datos: Open-Meteo.com</string>
+
+    <string name="weather_clear">Despejado</string>
+    <string name="weather_partly_cloudy">Parcialmente nuboso</string>
+    <string name="weather_cloudy">Nublado</string>
+    <string name="weather_fog">Niebla</string>
+    <string name="weather_drizzle">Llovizna</string>
+    <string name="weather_rain">Lluvia</string>
+    <string name="weather_snow">Nieve</string>
+    <string name="weather_thunderstorm">Tormenta</string>
+    <string name="weather_unknown">Estado del cielo desconocido</string>
 </resources>
