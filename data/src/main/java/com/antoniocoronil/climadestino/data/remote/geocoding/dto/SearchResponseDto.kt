@@ -4,5 +4,5 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 internal data class SearchResponseDto(
-    val locations: List<LocationDto>? = null,
+    val results: List<LocationDto>? = null,
 )

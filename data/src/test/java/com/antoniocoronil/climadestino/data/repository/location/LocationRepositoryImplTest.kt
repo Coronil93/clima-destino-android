@@ -34,7 +34,7 @@ class LocationRepositoryImplTest {
     )
 
     private val madridDto = LocationDto(id = 1, name = "Madrid", latitude = 40.4, longitude = -3.7)
-    private val madridResponse = SearchResponseDto(locations = listOf(madridDto))
+    private val madridResponse = SearchResponseDto(results = listOf(madridDto))
 
     // region search
 
@@ -95,7 +95,7 @@ class LocationRepositoryImplTest {
     @Test
     fun `search returns an empty list when the response has no results`() = runTest {
         // Given
-        whenever(api.search("zzzqqq")).thenReturn(SearchResponseDto(locations = null))
+        whenever(api.search("zzzqqq")).thenReturn(SearchResponseDto(results = null))
 
         // When
         val result = repository.search("zzzqqq")

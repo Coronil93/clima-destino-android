@@ -19,7 +19,7 @@ internal class LocationRepositoryImpl @Inject constructor(
         searchCache.get(key)?.let { return Result.success(it) }
 
         return resultOf {
-            val locations = api.search(key).locations.orEmpty().map { it.toDomain() }
+            val locations = api.search(key).results.orEmpty().map { it.toDomain() }
             searchCache.put(key, locations)
             locations.forEach { locationCache.put(it.id, it) }
             locations
