@@ -1,14 +1,9 @@
-package com.antoniocoronil.climadestino.presentation.ui.search
+package com.antoniocoronil.climadestino.presentation.ui.common
 
 import com.antoniocoronil.climadestino.domain.model.location.Location
 
-internal fun Location.toUi(): LocationUi = LocationUi(
-    id = id,
-    name = name,
-    flag = countryCode?.toFlagEmoji(),
-    subtitle = listOfNotNull(region, country).joinToString(", ").ifEmpty { null },
-)
-
+internal fun Location.toSubtitle(): String? =
+    listOfNotNull(region, country).joinToString(SUBTITLE_SEPARATOR).ifEmpty { null }
 
 internal fun String.toFlagEmoji(): String? {
     val code = uppercase()
@@ -18,4 +13,5 @@ internal fun String.toFlagEmoji(): String? {
     }
 }
 
+private const val SUBTITLE_SEPARATOR = ", "
 private const val REGIONAL_INDICATOR_A = 0x1F1E6

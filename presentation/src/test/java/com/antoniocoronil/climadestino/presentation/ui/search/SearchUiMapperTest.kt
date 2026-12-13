@@ -5,7 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-class LocationUiMapperTest {
+class SearchUiMapperTest {
 
     @Test
     fun `toUi maps name, flag and subtitle with region and country`() {
@@ -36,17 +36,6 @@ class LocationUiMapperTest {
         // Then
         assertNull(ui.subtitle)
         assertNull(ui.flag)
-    }
-
-    @Test
-    fun `toFlagEmoji accepts lowercase codes`() {
-        assertEquals("🇫🇷", "fr".toFlagEmoji())
-    }
-
-    @Test
-    fun `toFlagEmoji returns null for invalid codes`() {
-        assertNull("ESP".toFlagEmoji())
-        assertNull("E1".toFlagEmoji())
     }
 
     private fun location(

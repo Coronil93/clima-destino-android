@@ -7,3 +7,10 @@ sealed interface SearchUiState {
     data object NoResults : SearchUiState
     data object Error : SearchUiState
 }
+
+data class LocationUi(
+    val id: Long,
+    val name: String,
+    val flag: String?,
+    val subtitle: String?,
+)

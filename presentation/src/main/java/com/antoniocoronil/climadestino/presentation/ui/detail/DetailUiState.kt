@@ -21,7 +21,6 @@ data class LocationDetailUi(
     val name: String,
     val flag: String?,
     val subtitle: String?,
-    val localTime: String?,
     val population: String?,
 )
 
