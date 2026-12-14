@@ -163,6 +163,31 @@ class SearchViewModelTest {
     }
 
     @Test
+    fun `deleting below min length cancels a request in progress and its result is never shown`() = runTest {
+        // Given: the madrid request is slow
+        whenever(searchLocations("madrid")).doSuspendableAnswer {
+            delay(1_000)
+            Result.success(listOf(madrid))
+        }
+        val viewModel = createViewModel()
+
+        viewModel.uiState.test {
+            assertEquals(SearchUiState.EmptyQuery, awaitItem())
+
+            // When: the user deletes the text while the request is in progress
+            viewModel.onQueryChange("madrid")
+            assertEquals(SearchUiState.Loading, awaitItem())
+            advanceTimeBy(500)
+            viewModel.onQueryChange("ma")
+
+            // Then: back to EmptyQuery and the madrid result never arrives
+            assertEquals(SearchUiState.EmptyQuery, awaitItem())
+            advanceTimeBy(2_000)
+            expectNoEvents()
+        }
+    }
+
+    @Test
     fun `retry with the same query searches again`() = runTest {
         // Given
         whenever(searchLocations("madrid"))

@@ -19,11 +19,13 @@ import javax.inject.Inject
 class DetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val weatherUseCase: GetCurrentWeatherUseCase,
-    private val locationDetailUseCase: GetLocationDetailUseCase
+    private val locationDetailUseCase: GetLocationDetailUseCase,
 ) : ViewModel() {
 
     private val locationId: Long =
-        checkNotNull(savedStateHandle[ID_KEY]) { "DetailViewModel requires the '$ID_KEY' navigation argument" }
+        checkNotNull(savedStateHandle[ID_KEY]) {
+            "DetailViewModel requires the '$ID_KEY' navigation argument"
+        }
 
     private val _uiState = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
     val uiState: StateFlow<DetailUiState> = _uiState.asStateFlow()
@@ -49,13 +51,12 @@ class DetailViewModel @Inject constructor(
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             _uiState.value = DetailUiState.Loading
-            _uiState.value = DetailUiState.Loading
             locationDetailUseCase(locationId).onSuccess { location ->
-                    this@DetailViewModel.location = location
-                    _uiState.value =
-                        DetailUiState.Success(location.toDetailUi(), WeatherUiState.Loading)
-                    loadWeather(location)
-                }.onFailure { _uiState.value = DetailUiState.Error }
+                this@DetailViewModel.location = location
+                _uiState.value =
+                    DetailUiState.Success(location.toDetailUi(), WeatherUiState.Loading)
+                loadWeather(location)
+            }.onFailure { _uiState.value = DetailUiState.Error }
         }
     }
 

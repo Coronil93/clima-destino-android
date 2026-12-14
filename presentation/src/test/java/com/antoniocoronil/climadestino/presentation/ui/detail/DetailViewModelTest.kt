@@ -52,6 +52,15 @@ class DetailViewModelTest {
         verify(getLocationDetail).invoke(CADIZ_ID)
     }
 
+    @Test(expected = IllegalStateException::class)
+    fun `fails fast when the navigation id is missing`() {
+        DetailViewModel(
+            savedStateHandle = SavedStateHandle(),
+            weatherUseCase = getCurrentWeather,
+            locationDetailUseCase = getLocationDetail,
+        )
+    }
+
     @Test
     fun `shows the location first and then the weather`() = runTest {
         // Given: the weather takes a while, so the intermediate state is observable
