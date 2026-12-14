@@ -6,4 +6,25 @@
     <string name="search_error">No se pudo completar la búsqueda. Comprueba tu conexión.</string>
     <string name="retry">Reintentar</string>
     <string name="attribution">Datos: Open-Meteo.com</string>
+
+    <string name="weather_clear">Despejado</string>
+    <string name="weather_partly_cloudy">Parcialmente nuboso</string>
+    <string name="weather_cloudy">Nublado</string>
+    <string name="weather_fog">Niebla</string>
+    <string name="weather_drizzle">Llovizna</string>
+    <string name="weather_rain">Lluvia</string>
+    <string name="weather_snow">Nieve</string>
+    <string name="weather_thunderstorm">Tormenta</string>
+    <string name="weather_unknown">Estado del cielo desconocido</string>
+
+    <string name="detail_back">Volver</string>
+    <string name="detail_error">No se pudo cargar el destino. Comprueba tu conexión.</string>
+    <string name="detail_weather_unavailable">Tiempo no disponible</string>
+    <string name="detail_temperature_value">%1$d °C</string>
+    <string name="detail_apparent_temperature">Sensación térmica</string>
+    <string name="detail_humidity">Humedad</string>
+    <string name="detail_humidity_value">%1$d %%</string>
+    <string name="detail_wind">Viento</string>
+    <string name="detail_wind_value">%1$d km/h</string>
+    <string name="detail_population">Población: %1$s</string>
 </resources>

@@ -2,8 +2,8 @@ package com.antoniocoronil.climadestino.presentation.ui.search
 
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
-import com.antoniocoronil.climadestino.domain.model.Location
-import com.antoniocoronil.climadestino.domain.usecase.SearchLocationsUseCase
+import com.antoniocoronil.climadestino.domain.model.location.Location
+import com.antoniocoronil.climadestino.domain.usecase.location.SearchLocationsUseCase
 import com.antoniocoronil.climadestino.presentation.MainDispatcherRule
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.advanceTimeBy
@@ -160,6 +160,31 @@ class SearchViewModelTest {
             expectNoEvents()
         }
         verify(searchLocations).invoke("madrid")
+    }
+
+    @Test
+    fun `deleting below min length cancels a request in progress and its result is never shown`() = runTest {
+        // Given: the madrid request is slow
+        whenever(searchLocations("madrid")).doSuspendableAnswer {
+            delay(1_000)
+            Result.success(listOf(madrid))
+        }
+        val viewModel = createViewModel()
+
+        viewModel.uiState.test {
+            assertEquals(SearchUiState.EmptyQuery, awaitItem())
+
+            // When: the user deletes the text while the request is in progress
+            viewModel.onQueryChange("madrid")
+            assertEquals(SearchUiState.Loading, awaitItem())
+            advanceTimeBy(500)
+            viewModel.onQueryChange("ma")
+
+            // Then: back to EmptyQuery and the madrid result never arrives
+            assertEquals(SearchUiState.EmptyQuery, awaitItem())
+            advanceTimeBy(2_000)
+            expectNoEvents()
+        }
     }
 
     @Test

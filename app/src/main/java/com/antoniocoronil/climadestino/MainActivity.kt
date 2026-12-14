@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.antoniocoronil.climadestino.presentation.ui.search.SearchRoute
+import com.antoniocoronil.climadestino.presentation.ui.navigation.ClimaDestinoNavHost
 import com.antoniocoronil.climadestino.presentation.ui.theme.ClimaDestinoTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ClimaDestinoTheme {
-                SearchRoute(onLocationClick = {})
+                ClimaDestinoNavHost()
             }
         }
     }

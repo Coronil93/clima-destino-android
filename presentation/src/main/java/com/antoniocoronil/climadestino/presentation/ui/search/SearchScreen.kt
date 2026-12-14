@@ -36,7 +36,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.antoniocoronil.climadestino.domain.usecase.SearchLocationsUseCase.Companion.MIN_QUERY_LENGTH
+import com.antoniocoronil.climadestino.domain.usecase.location.SearchLocationsUseCase.Companion.MIN_QUERY_LENGTH
 import com.antoniocoronil.climadestino.presentation.R
 import com.antoniocoronil.climadestino.presentation.ui.theme.ClimaDestinoTheme
 import com.antoniocoronil.climadestino.presentation.ui.theme.Spacing
