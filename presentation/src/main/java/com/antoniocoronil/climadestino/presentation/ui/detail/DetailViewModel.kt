@@ -17,13 +17,13 @@ import javax.inject.Inject
 
 @HiltViewModel
 class DetailViewModel @Inject constructor(
-    private val savedStateHandle: SavedStateHandle,
+    savedStateHandle: SavedStateHandle,
     private val weatherUseCase: GetCurrentWeatherUseCase,
     private val locationDetailUseCase: GetLocationDetailUseCase
 ) : ViewModel() {
 
     private val locationId: Long =
-        checkNotNull(savedStateHandle[ID_KEY]) { "Missing $ID_KEY argument" }
+        checkNotNull(savedStateHandle[ID_KEY]) { "DetailViewModel requires the '$ID_KEY' navigation argument" }
 
     private val _uiState = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
     val uiState: StateFlow<DetailUiState> = _uiState.asStateFlow()
